@@ -265,10 +265,7 @@ impl Window {
                         new_page,
                         move |window: &Self, _, _| {
                             if tab_view.n_pages() > 1 {
-                                let view_from_page = get_view_from_page(&new_page);
-                                if let Ok((_, view_from_page)) = view_from_page {
-                                    view_from_page.try_close();
-                                }
+                                tab_view.close_page(&new_page);
                             } else {
                                 window.close();
                             }
@@ -333,7 +330,7 @@ impl Window {
                             imp.tab_overview.set_open(true);
                         }
                         w.terminate_web_process();
-                        imp.tab_view.close_page(&new_page);
+                        imp.tab_view.close_page_finish(&new_page, true);
                     }
                 ))));
                 let create = RefCell::new(Some(new_view.connect_create(clone!(
@@ -588,6 +585,17 @@ impl Window {
                             }
                         }
                     ))));
+                imp.tab_view
+                    .connect_close_page(clone!(move |_, closing_page| {
+                        let view_from_page = get_view_from_page(closing_page);
+                        if let Ok((_old_view_overlay, view_from_page)) = view_from_page {
+                            view_from_page.try_close();
+                            glib::signal::Propagation::Stop
+                        } else {
+                            // If we can't find a `WebView` on this page, let's just use the default handler
+                            glib::signal::Propagation::Proceed
+                        }
+                    }));
                 imp.tab_view.connect_page_detached(clone!(
                     #[weak]
                     new_view,
@@ -655,6 +663,7 @@ impl Window {
                         if let Some(id) = is_loading_notify.take() {
                             old_view.disconnect(id);
                         }
+                        old_view.terminate_web_process();
                     }
                 ));
             }

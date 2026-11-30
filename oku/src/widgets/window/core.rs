@@ -1024,13 +1024,15 @@ impl Window {
     ) -> miette::Result<Vec<u8>> {
         let view = self.new_view(web_context, None, None);
         view.load_uri(uri);
-        Ok(view
+        let result = Ok(view
             .save_future(webkit2gtk::SaveMode::Mhtml)
             .await
             .map_err(|e| miette::miette!("{e}"))?
             .read_all_future(Vec::new(), glib::Priority::DEFAULT)
             .await
             .map_err(|(_, e)| miette::miette!("{e}"))?
-            .0)
+            .0);
+        view.terminate_web_process();
+        result
     }
 }
