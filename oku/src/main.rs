@@ -356,7 +356,16 @@ async fn main() {
                     files.dedup_by_key(|x| x.uri());
                     for (file_index, file) in files.iter().enumerate() {
                         let new_view = if file_index == 0 {
-                            new_window.get_or_create_view()
+                            new_window.get_view().unwrap_or(new_window
+                                .new_tab(&NewTabArguments::Web(&NewWebTabArguments {
+                                    web_context: &web_context,
+                                    related_view: None,
+                                    initial_request: None,
+                                }))
+                                .as_web()
+                                .expect("New tab to be Web tab")
+                                .web_view
+                                .clone())
                         } else {
                             new_window
                                 .new_tab(&NewTabArguments::Web(&NewWebTabArguments {

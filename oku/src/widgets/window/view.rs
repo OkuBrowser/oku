@@ -147,14 +147,6 @@ impl Window {
         }
     }
 
-    pub fn get_or_create_view(&self) -> webkit2gtk::WebView {
-        self.get_view().unwrap_or({
-            let web_view = webkit2gtk::WebView::new();
-            web_view.load_uri("oku:home");
-            web_view
-        })
-    }
-
     pub async fn get_data(&self) -> miette::Result<Vec<u8>> {
         let resource = Resource(
             self.get_view()?
@@ -273,7 +265,10 @@ impl Window {
                         new_page,
                         move |window: &Self, _, _| {
                             if tab_view.n_pages() > 1 {
-                                tab_view.close_page(&new_page);
+                                let view_from_page = get_view_from_page(&new_page);
+                                if let Ok((_, view_from_page)) = view_from_page {
+                                    view_from_page.try_close();
+                                }
                             } else {
                                 window.close();
                             }
@@ -332,11 +327,12 @@ impl Window {
                     #[weak]
                     imp,
                     #[upgrade_or_panic]
-                    move |_w| {
+                    move |w| {
                         imp.tab_view.set_page_pinned(&new_page, false);
                         if imp.tab_view.n_pages() <= 1 {
                             imp.tab_overview.set_open(true);
                         }
+                        w.terminate_web_process();
                         imp.tab_view.close_page(&new_page);
                     }
                 ))));
