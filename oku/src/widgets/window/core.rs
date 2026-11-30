@@ -397,9 +397,17 @@ impl Window {
         );
         this.setup_config(&style_manager);
 
-        #[cfg(not(feature = "browser"))]
         if imp.tab_view.n_pages() == 0 {
-            this.new_tab(&NewTabArguments::OkuNet(PhantomData));
+            this.new_tab(
+                #[cfg(not(feature = "browser"))]
+                &NewTabArguments::OkuNet(PhantomData),
+                #[cfg(feature = "browser")]
+                &NewTabArguments::Web(&NewWebTabArguments {
+                    web_context: &web_context,
+                    related_view: None,
+                    initial_request: None,
+                }),
+            );
         }
 
         this.present();
