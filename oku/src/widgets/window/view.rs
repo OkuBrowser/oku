@@ -348,11 +348,11 @@ impl Window {
                     #[upgrade_or_panic]
                     move |w, navigation_action| {
                         let new_related_view = this
-                            .new_tab(Some(&NewTabArguments::Web(&NewWebTabArguments {
+                            .new_tab(&NewTabArguments::Web(&NewWebTabArguments {
                                 web_context: &web_context,
                                 related_view: Some(w),
                                 initial_request: navigation_action.request().as_ref(),
-                            })))
+                            }))
                             .as_web()
                             .expect("New tab to be Web tab")
                             .web_view

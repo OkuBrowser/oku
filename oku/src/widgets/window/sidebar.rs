@@ -261,11 +261,11 @@ impl Window {
                     && let Some(bookmarks_item) = item.downcast_ref::<BookmarkItem>()
                 {
                     let new_view = this
-                        .new_tab(Some(&NewTabArguments::Web(&NewWebTabArguments {
+                        .new_tab(&NewTabArguments::Web(&NewWebTabArguments {
                             web_context: &web_context,
                             related_view: None,
                             initial_request: None,
-                        })))
+                        }))
                         .as_web()
                         .expect("New tab to be Web tab")
                         .web_view
@@ -470,11 +470,11 @@ impl Window {
                         && let Some(bookmarks_item) = item.downcast_ref::<BookmarkItem>()
                     {
                         let new_view = this
-                            .new_tab(Some(&NewTabArguments::Web(&NewWebTabArguments {
+                            .new_tab(&NewTabArguments::Web(&NewWebTabArguments {
                                 web_context: &web_context,
                                 related_view: None,
                                 initial_request: None,
-                            })))
+                            }))
                             .as_web()
                             .expect("New tab to be Web tab")
                             .web_view
@@ -578,11 +578,11 @@ impl Window {
                     && let Some(history_item) = item.downcast_ref::<HistoryItem>()
                 {
                     let new_view = this
-                        .new_tab(Some(&NewTabArguments::Web(&NewWebTabArguments {
+                        .new_tab(&NewTabArguments::Web(&NewWebTabArguments {
                             web_context: &web_context,
                             related_view: None,
                             initial_request: None,
-                        })))
+                        }))
                         .as_web()
                         .expect("New tab to be Web tab")
                         .web_view
@@ -755,11 +755,11 @@ impl Window {
                         && let Some(history_item) = item.downcast_ref::<HistoryItem>()
                     {
                         let new_view = this
-                            .new_tab(Some(&NewTabArguments::Web(&NewWebTabArguments {
+                            .new_tab(&NewTabArguments::Web(&NewWebTabArguments {
                                 web_context: &web_context,
                                 related_view: None,
                                 initial_request: None,
-                            })))
+                            }))
                             .as_web()
                             .expect("New tab to be Web tab")
                             .web_view

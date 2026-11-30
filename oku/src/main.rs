@@ -359,11 +359,11 @@ async fn main() {
                             new_window.get_or_create_view()
                         } else {
                             new_window
-                                .new_tab(Some(&NewTabArguments::Web(&NewWebTabArguments {
+                                .new_tab(&NewTabArguments::Web(&NewWebTabArguments {
                                     web_context: &web_context,
                                     related_view: None,
                                     initial_request: None,
-                                })))
+                                }))
                                 .as_web()
                                 .expect("New tab to be Web tab")
                                 .web_view

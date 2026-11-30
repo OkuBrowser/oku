@@ -11,6 +11,7 @@ use gtk::glib;
 use gtk::prelude::GtkWindowExt;
 use gtk::subclass::prelude::*;
 use libadwaita::prelude::*;
+#[cfg(not(feature = "browser"))]
 use std::marker::PhantomData;
 #[cfg(feature = "browser")]
 use webkit2gtk::WebContext;
@@ -26,11 +27,13 @@ pub struct NewWebTabArguments<'a> {
 
 pub enum NewTabArguments<'a> {
     // `PhantomData<&'a ()>` needed to preserve the lifetime parameter when the `browser` feature is disabled.
+    #[cfg(not(feature = "browser"))]
     OkuNet(PhantomData<&'a ()>),
     #[cfg(feature = "browser")]
     Web(&'a NewWebTabArguments<'a>),
 }
 
+#[cfg(not(feature = "browser"))]
 impl Default for &NewTabArguments<'_> {
     fn default() -> Self {
         &NewTabArguments::OkuNet(PhantomData)
@@ -96,10 +99,8 @@ impl Window {
         }
     }
 
-    pub fn new_tab(&self, arguments: Option<&NewTabArguments>) -> NewTabReturn {
+    pub fn new_tab(&self, arguments: &NewTabArguments) -> NewTabReturn {
         let imp = self.imp();
-
-        let arguments = arguments.unwrap_or_default();
 
         let unresponsive_spinner = libadwaita::Spinner::builder()
             .valign(gtk::Align::Center)
@@ -113,6 +114,7 @@ impl Window {
 
         let mut overlay_builder = gtk::Overlay::builder();
         overlay_builder = match arguments {
+            #[cfg(not(feature = "browser"))]
             NewTabArguments::OkuNet(_) => {
                 let okunet = Net::new();
                 overlay_builder.child(&okunet)
@@ -141,6 +143,7 @@ impl Window {
         imp.nav_entry.grab_focus();
 
         match arguments {
+            #[cfg(not(feature = "browser"))]
             NewTabArguments::OkuNet(_) => NewTabReturn::OkuNet(NewTabOkuNetReturn {
                 tab_page: new_page,
                 net: overlay
@@ -191,11 +194,11 @@ impl Window {
             #[weak]
             web_context,
             move |_| {
-                this.new_tab(Some(&NewTabArguments::Web(&NewWebTabArguments {
+                this.new_tab(&NewTabArguments::Web(&NewWebTabArguments {
                     web_context: &web_context,
                     related_view: None,
                     initial_request: None,
-                })));
+                }));
             }
         ));
         let action_new_tab = gio::ActionEntry::builder("new-tab")
@@ -203,11 +206,11 @@ impl Window {
                 #[weak]
                 web_context,
                 move |window: &Self, _, _| {
-                    window.new_tab(Some(&NewTabArguments::Web(&NewWebTabArguments {
+                    window.new_tab(&NewTabArguments::Web(&NewWebTabArguments {
                         web_context: &web_context,
                         related_view: None,
                         initial_request: None,
-                    })));
+                    }));
                 }
             ))
             .build();
@@ -240,11 +243,11 @@ impl Window {
             web_context,
             #[upgrade_or_panic]
             move |_| this
-                .new_tab(Some(&NewTabArguments::Web(&NewWebTabArguments {
+                .new_tab(&NewTabArguments::Web(&NewWebTabArguments {
                     web_context: &web_context,
                     related_view: None,
                     initial_request: None
-                })))
+                }))
                 .as_web()
                 .expect("New tab to be Web tab")
                 .tab_page

@@ -21,6 +21,7 @@ use libadwaita::subclass::application_window::AdwApplicationWindowImpl;
 use log::{error, info};
 use std::cell::Cell;
 use std::cell::RefCell;
+#[cfg(not(feature = "browser"))]
 use std::marker::PhantomData;
 use std::rc::Rc;
 #[cfg(feature = "browser")]
@@ -396,8 +397,9 @@ impl Window {
         );
         this.setup_config(&style_manager);
 
+        #[cfg(not(feature = "browser"))]
         if imp.tab_view.n_pages() == 0 {
-            this.new_tab(Some(&NewTabArguments::OkuNet(PhantomData)));
+            this.new_tab(&NewTabArguments::OkuNet(PhantomData));
         }
 
         this.present();
@@ -518,11 +520,11 @@ impl Window {
                             move |destination| {
                                 if let Ok(destination) = destination {
                                     let new_view = window
-                                        .new_tab(Some(&NewTabArguments::Web(&NewWebTabArguments {
+                                        .new_tab(&NewTabArguments::Web(&NewWebTabArguments {
                                             web_context: &web_context,
                                             related_view: None,
                                             initial_request: None,
-                                        })))
+                                        }))
                                         .as_web()
                                         .expect("New tab to be Web tab")
                                         .web_view
@@ -671,11 +673,11 @@ impl Window {
                     }
                     let web_view = web_view.expect("Web view exists");
                     let new_view = window
-                        .new_tab(Some(&NewTabArguments::Web(&NewWebTabArguments {
+                        .new_tab(&NewTabArguments::Web(&NewWebTabArguments {
                             web_context: &web_context,
                             related_view: None,
                             initial_request: None,
-                        })))
+                        }))
                         .as_web()
                         .expect("New tab to be Web tab")
                         .web_view
