@@ -100,7 +100,7 @@ row.activatable {
 tab:selected {
     background: linear-gradient(0deg, transparent 0%, color-mix(in srgb, currentColor 15%, transparent) 15%, color-mix(in srgb, currentColor 15%, transparent) 85%, transparent 100%);
     border-style: solid;
-    border-width: 0.8px;
+    border-width: 0.333px;
     border-radius: 10px;
     border-color: color-mix(in srgb, currentColor 55%, transparent);
 }
