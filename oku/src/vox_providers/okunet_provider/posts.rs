@@ -57,8 +57,7 @@ impl OkuNetProvider {
         let page_permalink = self.get_post_permalink(post).await?;
         let post_date = toml::value::Datetime::from_str(
             &jiff::Timestamp::from_microsecond(post.entry.timestamp().try_into().unwrap_or(0))
-                .map(|x| x.to_string())
-                .unwrap_or_default(),
+                .map_or_default(|x| x.to_string()),
         )
         .into_diagnostic()?;
         let author_identity = if let Some(identity) = user.identity.clone() {

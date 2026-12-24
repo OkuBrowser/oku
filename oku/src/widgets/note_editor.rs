@@ -270,13 +270,11 @@ impl NoteEditor {
             let view = window.get_view();
             let url = view
                 .as_ref()
-                .map(|x| x.uri().unwrap_or_default())
-                .unwrap_or_default()
+                .map_or_default(|x| x.uri().unwrap_or_default())
                 .to_string();
             let title = view
                 .as_ref()
-                .map(|x| x.title().unwrap_or_default())
-                .unwrap_or_default()
+                .map_or_default(|x| x.title().unwrap_or_default())
                 .to_string();
             imp.url_entry.set_text(&url);
             imp.title_entry.set_text(&title);

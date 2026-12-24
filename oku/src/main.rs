@@ -89,8 +89,20 @@ static REPLICAS_MOUNTED: LazyLock<Arc<AtomicBool>> =
 
 pub const APP_ID: &str = "io.github.OkuBrowser.oku";
 
-pub const DEFAULT_STYLESHEET: &str = "listview.view { background-color: rgba(0, 0, 0, 0); }
-row.activatable { background-color: rgba(0, 0, 0, 0); }";
+pub const DEFAULT_STYLESHEET: &str = "listview.view {
+    background-color: rgba(0, 0, 0, 0);
+}
+
+row.activatable {
+    background-color: rgba(0, 0, 0, 0);
+}
+
+tab:selected {
+    background: linear-gradient(0deg, transparent 0%, color-mix(in srgb, currentColor 15%, transparent) 15%, color-mix(in srgb, currentColor 15%, transparent) 85%, transparent 100%);
+    border-style: solid;
+    border-width: 1px;
+    border-radius: 10px;
+}";
 
 async fn setup_oku_client() -> Option<FuseSession<PathBuf>> {
     debug!("Creating Oku client … ");

@@ -13,16 +13,8 @@ use std::cmp::Reverse;
 
 pub async fn print_profile(node: &OkuFs, profile: &OkuUser) -> miette::Result<()> {
     let display_name = &profile.identity.clone().map(|x| x.name);
-    let following = &profile
-        .identity
-        .clone()
-        .map(|x| x.following)
-        .unwrap_or_default();
-    let blocked = &profile
-        .identity
-        .clone()
-        .map(|x| x.blocked)
-        .unwrap_or_default();
+    let following = &profile.identity.clone().map_or_default(|x| x.following);
+    let blocked = &profile.identity.clone().map_or_default(|x| x.blocked);
     let mut following_names = Vec::new();
     let mut blocked_names = Vec::new();
 

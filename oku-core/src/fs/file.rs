@@ -528,7 +528,7 @@ impl OkuFs {
         })?;
         pin_mut!(entries);
         let timestamps: Vec<u64> = entries
-            .map(|entry| entry.map(|x| x.timestamp()).unwrap_or_default())
+            .map(|entry| entry.map_or_default(|x| x.timestamp()))
             .collect()
             .await;
         Ok(*timestamps.par_iter().min().unwrap_or(&u64::MIN))

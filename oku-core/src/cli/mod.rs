@@ -674,11 +674,7 @@ pub async fn main() -> miette::Result<()> {
             }
             NetCommands::Following { author_id } => {
                 let list = match author_id {
-                    None => node
-                        .identity()
-                        .await
-                        .map(|x| x.following)
-                        .unwrap_or_default(),
+                    None => node.identity().await.map_or_default(|x| x.following),
                     Some(id) => node
                         .get_or_fetch_user(&id)
                         .await
@@ -723,7 +719,7 @@ pub async fn main() -> miette::Result<()> {
             }
             NetCommands::Blocked { author_id } => {
                 let list = match author_id {
-                    None => node.identity().await.map(|x| x.blocked).unwrap_or_default(),
+                    None => node.identity().await.map_or_default(|x| x.blocked),
                     Some(id) => node
                         .get_or_fetch_user(&id)
                         .await

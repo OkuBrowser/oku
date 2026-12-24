@@ -474,8 +474,7 @@ impl OkuFs {
             posts: self
                 .posts()
                 .await
-                .map(|x| x.into_par_iter().map(|y| y.entry).collect())
-                .unwrap_or_default(),
+                .map_or_default(|x| x.into_par_iter().map(|y| y.entry).collect()),
             identity: self.identity().await,
         })
     }

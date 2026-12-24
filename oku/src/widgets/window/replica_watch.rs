@@ -24,7 +24,7 @@ pub fn replica_compare(o1: &glib::object::Object, o2: &glib::object::Object) -> 
 
 pub fn is_replica(o: &glib::object::Object, replica_id: &NamespaceId) -> bool {
     let o = o.clone().downcast::<ReplicaItem>().ok();
-    let o_id = o.map(|x| x.id()).unwrap_or_default();
+    let o_id = o.map_or_default(|x| x.id());
     let replica_id_str = oku_core::fs::util::fmt(replica_id);
     o_id == replica_id_str
 }

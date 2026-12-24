@@ -403,7 +403,7 @@ impl Window {
                 &NewTabArguments::OkuNet(PhantomData),
                 #[cfg(feature = "browser")]
                 &NewTabArguments::Web(&NewWebTabArguments {
-                    web_context: &web_context,
+                    web_context,
                     related_view: None,
                     initial_request: None,
                 }),
