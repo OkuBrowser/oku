@@ -100,8 +100,18 @@ row.activatable {
 tab:selected {
     background: linear-gradient(0deg, transparent 0%, color-mix(in srgb, currentColor 15%, transparent) 15%, color-mix(in srgb, currentColor 15%, transparent) 85%, transparent 100%);
     border-style: solid;
-    border-width: 1px;
+    border-width: 0.8px;
     border-radius: 10px;
+    border-color: color-mix(in srgb, currentColor 55%, transparent);
+}
+
+button {
+    background: linear-gradient(0deg, transparent 0%, color-mix(in srgb, currentColor 15%, transparent) 15%, color-mix(in srgb, currentColor 15%, transparent) 85%, transparent 100%);
+    border-style: solid;
+    border-width: 0.8px;
+    border-radius: 8px;
+    margin: 0px 1px;
+    border-color: color-mix(in srgb, currentColor 25%, transparent);
 }";
 
 async fn setup_oku_client() -> Option<FuseSession<PathBuf>> {
