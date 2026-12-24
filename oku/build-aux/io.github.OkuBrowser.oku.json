@@ -1,7 +1,7 @@
 {
     "app-id" : "io.github.OkuBrowser.oku",
     "runtime" : "org.gnome.Platform",
-    "runtime-version" : "51",
+    "runtime-version" : "52",
     "sdk" : "org.gnome.Sdk",
     "sdk-extensions" : [
         "org.freedesktop.Sdk.Extension.rust-stable"
