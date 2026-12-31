@@ -54,49 +54,49 @@ impl Window {
         let imp = self.imp();
 
         let hue = palette_colour.hue();
-        let is_dark = style_manager.is_dark();
-        let stylesheet = if is_dark {
-            format!(
+        let stylesheet = format!(
+            "
+            :root {{
+                --view-bg-color: hsl({hue}, 100%, 99%);
+                --view-fg-color: hsl({hue}, 100%, 12%);
+                --window-bg-color: hsl({hue}, 100%, 99%);
+                --window-fg-color: hsl({hue}, 100%, 12%);
+                --dialog-bg-color: hsl({hue}, 100%, 99%);
+                --dialog-fg-color: hsl({hue}, 100%, 12%);
+                --popover-bg-color: hsl({hue}, 100%, 99%);
+                --popover-fg-color: hsl({hue}, 100%, 12%);
+                --card-bg-color: hsl({hue}, 100%, 99%);
+                --card-fg-color: hsl({hue}, 100%, 12%);
+                --headerbar-bg-color: hsl({hue}, 100%, 96%);
+                --headerbar-fg-color: hsl({hue}, 100%, 12%);
+                --sidebar-bg-color: hsl({hue}, 100%, 96%);
+                --sidebar-fg-color: hsl({hue}, 100%, 12%);
+            }}
+
+            @media (prefers-color-scheme: dark) {{
+                :root {{
+                    --view-bg-color: hsl({hue}, 100%, 8%);
+                    --view-fg-color: hsl({hue}, 100%, 98%);
+                    --window-bg-color: hsl({hue}, 100%, 8%);
+                    --window-fg-color: hsl({hue}, 100%, 98%);
+                    --dialog-bg-color: hsl({hue}, 100%, 8%);
+                    --dialog-fg-color: hsl({hue}, 100%, 98%);
+                    --popover-bg-color: hsl({hue}, 100%, 8%);
+                    --popover-fg-color: hsl({hue}, 100%, 98%);
+                    --card-bg-color: hsl({hue}, 100%, 8%);
+                    --card-fg-color: hsl({hue}, 100%, 98%);
+                    --headerbar-bg-color: hsl({hue}, 100%, 10%);
+                    --headerbar-fg-color: hsl({hue}, 100%, 98%);
+                    --sidebar-bg-color: hsl({hue}, 100%, 10%);
+                    --sidebar-fg-color: hsl({hue}, 100%, 98%);
+                }}
+            }}
                 "
-                @define-color view_bg_color hsl({hue}, 20%, 8%);
-                @define-color view_fg_color hsl({hue}, 100%, 98%);
-                @define-color window_bg_color hsl({hue}, 20%, 8%);
-                @define-color window_fg_color hsl({hue}, 100%, 98%);
-                @define-color dialog_bg_color hsl({hue}, 20%, 8%);
-                @define-color dialog_fg_color hsl({hue}, 100%, 98%);
-                @define-color popover_bg_color hsl({hue}, 20%, 8%);
-                @define-color popover_fg_color hsl({hue}, 100%, 98%);
-                @define-color card_bg_color hsl({hue}, 20%, 8%);
-                @define-color card_fg_color hsl({hue}, 100%, 98%);
-                @define-color headerbar_bg_color hsl({hue}, 80%, 10%);
-                @define-color headerbar_fg_color hsl({hue}, 100%, 98%);
-                @define-color sidebar_bg_color hsl({hue}, 80%, 10%);
-                @define-color sidebar_fg_color hsl({hue}, 100%, 98%);
-                "
-            )
-        } else {
-            format!(
-                "
-                @define-color view_bg_color hsl({hue}, 100%, 99%);
-                @define-color view_fg_color hsl({hue}, 100%, 12%);
-                @define-color window_bg_color hsl({hue}, 100%, 99%);
-                @define-color window_fg_color hsl({hue}, 100%, 12%);
-                @define-color dialog_bg_color hsl({hue}, 100%, 99%);
-                @define-color dialog_fg_color hsl({hue}, 100%, 12%);
-                @define-color popover_bg_color hsl({hue}, 100%, 99%);
-                @define-color popover_fg_color hsl({hue}, 100%, 12%);
-                @define-color card_bg_color hsl({hue}, 100%, 99%);
-                @define-color card_fg_color hsl({hue}, 100%, 12%);
-                @define-color headerbar_bg_color hsl({hue}, 100%, 96%);
-                @define-color headerbar_fg_color hsl({hue}, 100%, 12%);
-                @define-color sidebar_bg_color hsl({hue}, 100%, 96%);
-                @define-color sidebar_fg_color hsl({hue}, 100%, 12%);
-                "
-            )
-        };
+        );
 
         cfg_select! {
             feature = "browser" => {
+                let is_dark = style_manager.is_dark();
                 let rgba = gdk::RGBA::parse(if is_dark {
                     format!("hsl({hue}, 20%, 8%)")
                 } else {
@@ -114,6 +114,17 @@ impl Window {
             }
             _ => ()
         }
+
+        imp.style_provider
+            .borrow()
+            .set_prefers_color_scheme(match style_manager.color_scheme() {
+                libadwaita::ColorScheme::Default => gtk::InterfaceColorScheme::Default,
+                libadwaita::ColorScheme::ForceDark => gtk::InterfaceColorScheme::Dark,
+                libadwaita::ColorScheme::ForceLight => gtk::InterfaceColorScheme::Light,
+                libadwaita::ColorScheme::PreferDark => gtk::InterfaceColorScheme::Dark,
+                libadwaita::ColorScheme::PreferLight => gtk::InterfaceColorScheme::Light,
+                _ => gtk::InterfaceColorScheme::Unsupported,
+            });
 
         imp.style_provider
             .borrow()
@@ -147,45 +158,45 @@ impl Window {
 
         let hue = hash % 360;
         let is_dark = style_manager.is_dark();
-        let stylesheet = if is_dark {
-            format!(
+        let stylesheet = format!(
+            "
+            :root {{
+                --view-bg-color: hsl({hue}, 100%, 99%);
+                --view-fg-color: hsl({hue}, 100%, 12%);
+                --window-bg-color: hsl({hue}, 100%, 99%);
+                --window-fg-color: hsl({hue}, 100%, 12%);
+                --dialog-bg-color: hsl({hue}, 100%, 99%);
+                --dialog-fg-color: hsl({hue}, 100%, 12%);
+                --popover-bg-color: hsl({hue}, 100%, 99%);
+                --popover-fg-color: hsl({hue}, 100%, 12%);
+                --card-bg-color: hsl({hue}, 100%, 99%);
+                --card-fg-color: hsl({hue}, 100%, 12%);
+                --headerbar-bg-color: hsl({hue}, 100%, 96%);
+                --headerbar-fg-color: hsl({hue}, 100%, 12%);
+                --sidebar-bg-color: hsl({hue}, 100%, 96%);
+                --sidebar-fg-color: hsl({hue}, 100%, 12%);
+            }}
+
+            @media (prefers-color-scheme: dark) {{
+                :root {{
+                    --view-bg-color: hsl({hue}, 100%, 8%);
+                    --view-fg-color: hsl({hue}, 100%, 98%);
+                    --window-bg-color: hsl({hue}, 100%, 8%);
+                    --window-fg-color: hsl({hue}, 100%, 98%);
+                    --dialog-bg-color: hsl({hue}, 100%, 8%);
+                    --dialog-fg-color: hsl({hue}, 100%, 98%);
+                    --popover-bg-color: hsl({hue}, 100%, 8%);
+                    --popover-fg-color: hsl({hue}, 100%, 98%);
+                    --card-bg-color: hsl({hue}, 100%, 8%);
+                    --card-fg-color: hsl({hue}, 100%, 98%);
+                    --headerbar-bg-color: hsl({hue}, 100%, 10%);
+                    --headerbar-fg-color: hsl({hue}, 100%, 98%);
+                    --sidebar-bg-color: hsl({hue}, 100%, 10%);
+                    --sidebar-fg-color: hsl({hue}, 100%, 98%);
+                }}
+            }}
                 "
-                @define-color view_bg_color hsl({hue}, 20%, 8%);
-                @define-color view_fg_color hsl({hue}, 100%, 98%);
-                @define-color window_bg_color hsl({hue}, 20%, 8%);
-                @define-color window_fg_color hsl({hue}, 100%, 98%);
-                @define-color dialog_bg_color hsl({hue}, 20%, 8%);
-                @define-color dialog_fg_color hsl({hue}, 100%, 98%);
-                @define-color popover_bg_color hsl({hue}, 20%, 8%);
-                @define-color popover_fg_color hsl({hue}, 100%, 98%);
-                @define-color card_bg_color hsl({hue}, 20%, 8%);
-                @define-color card_fg_color hsl({hue}, 100%, 98%);
-                @define-color headerbar_bg_color hsl({hue}, 80%, 10%);
-                @define-color headerbar_fg_color hsl({hue}, 100%, 98%);
-                @define-color sidebar_bg_color hsl({hue}, 80%, 10%);
-                @define-color sidebar_fg_color hsl({hue}, 100%, 98%);
-                "
-            )
-        } else {
-            format!(
-                "
-                @define-color view_bg_color hsl({hue}, 100%, 99%);
-                @define-color view_fg_color hsl({hue}, 100%, 12%);
-                @define-color window_bg_color hsl({hue}, 100%, 99%);
-                @define-color window_fg_color hsl({hue}, 100%, 12%);
-                @define-color dialog_bg_color hsl({hue}, 100%, 99%);
-                @define-color dialog_fg_color hsl({hue}, 100%, 12%);
-                @define-color popover_bg_color hsl({hue}, 100%, 99%);
-                @define-color popover_fg_color hsl({hue}, 100%, 12%);
-                @define-color card_bg_color hsl({hue}, 100%, 99%);
-                @define-color card_fg_color hsl({hue}, 100%, 12%);
-                @define-color headerbar_bg_color hsl({hue}, 100%, 96%);
-                @define-color headerbar_fg_color hsl({hue}, 100%, 12%);
-                @define-color sidebar_bg_color hsl({hue}, 100%, 96%);
-                @define-color sidebar_fg_color hsl({hue}, 100%, 12%);
-                "
-            )
-        };
+        );
         let rgba = gdk::RGBA::parse(if is_dark {
             format!("hsl({hue}, 20%, 8%)")
         } else {

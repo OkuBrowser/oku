@@ -112,6 +112,19 @@ button {
     border-radius: 8px;
     margin: 0px 1px;
     border-color: color-mix(in srgb, currentColor 25%, transparent);
+    box-shadow: inset 0 0 2px 1px #fff;
+}
+
+@media (prefers-color-scheme: dark) {
+  tab:selected {
+    background: linear-gradient(0deg, rgba(255,255,255,0.9) 0%, color-mix(in srgb, currentColor 15%, rgba(255,255,255,0.1)) 15%, color-mix(in srgb, currentColor 15%, rgba(255,255,255,0.1)) 85%, rgba(255,255,255,0.9) 100%);
+    border-color: color-mix(in srgb, currentColor 55%, rgba(255,255,255,0.9));
+  }
+
+button {
+    background: linear-gradient(0deg, rgba(255,255,255,0.9) 0%, color-mix(in srgb, currentColor 15%, rgba(255,255,255,0.1)) 15%, color-mix(in srgb, currentColor 15%, rgba(255,255,255,0.1)) 85%, rgba(255,255,255,0.9) 100%);
+    border-color: color-mix(in srgb, currentColor 25%, rgba(255,255,255,0.9));
+}
 }";
 
 async fn setup_oku_client() -> Option<FuseSession<PathBuf>> {
