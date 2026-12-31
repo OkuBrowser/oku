@@ -54,9 +54,21 @@ impl Window {
         let imp = self.imp();
 
         let hue = palette_colour.hue();
+        let colour_accent_name = match palette_colour {
+            Palette::Blue => "blue",
+            Palette::Brown => "orange",
+            Palette::Green => "green",
+            Palette::Orange => "orange",
+            Palette::Purple => "purple",
+            Palette::Red => "red",
+            Palette::Yellow => "yellow",
+            Palette::None => "",
+        };
         let stylesheet = format!(
             "
             :root {{
+                --accent-bg-color: var(--accent-{colour_accent_name});
+                --accent-color: oklab(from var(--accent-bg-color) var(--standalone-color-oklab));
                 --view-bg-color: hsl({hue}, 100%, 99%);
                 --view-fg-color: hsl({hue}, 100%, 12%);
                 --window-bg-color: hsl({hue}, 100%, 99%);
@@ -75,19 +87,19 @@ impl Window {
 
             @media (prefers-color-scheme: dark) {{
                 :root {{
-                    --view-bg-color: hsl({hue}, 100%, 8%);
+                    --view-bg-color: hsl({hue}, 100%, 12%);
                     --view-fg-color: hsl({hue}, 100%, 98%);
-                    --window-bg-color: hsl({hue}, 100%, 8%);
+                    --window-bg-color: hsl({hue}, 100%, 14%);
                     --window-fg-color: hsl({hue}, 100%, 98%);
-                    --dialog-bg-color: hsl({hue}, 100%, 8%);
+                    --dialog-bg-color: hsl({hue}, 100%, 22%);
                     --dialog-fg-color: hsl({hue}, 100%, 98%);
-                    --popover-bg-color: hsl({hue}, 100%, 8%);
+                    --popover-bg-color: hsl({hue}, 100%, 22%);
                     --popover-fg-color: hsl({hue}, 100%, 98%);
                     --card-bg-color: hsl({hue}, 100%, 8%);
                     --card-fg-color: hsl({hue}, 100%, 98%);
-                    --headerbar-bg-color: hsl({hue}, 100%, 10%);
+                    --headerbar-bg-color: hsl({hue}, 100%, 19%);
                     --headerbar-fg-color: hsl({hue}, 100%, 98%);
-                    --sidebar-bg-color: hsl({hue}, 100%, 10%);
+                    --sidebar-bg-color: hsl({hue}, 100%, 19%);
                     --sidebar-fg-color: hsl({hue}, 100%, 98%);
                 }}
             }}
@@ -179,19 +191,19 @@ impl Window {
 
             @media (prefers-color-scheme: dark) {{
                 :root {{
-                    --view-bg-color: hsl({hue}, 100%, 8%);
+                    --view-bg-color: hsl({hue}, 100%, 12%);
                     --view-fg-color: hsl({hue}, 100%, 98%);
-                    --window-bg-color: hsl({hue}, 100%, 8%);
+                    --window-bg-color: hsl({hue}, 100%, 14%);
                     --window-fg-color: hsl({hue}, 100%, 98%);
-                    --dialog-bg-color: hsl({hue}, 100%, 8%);
+                    --dialog-bg-color: hsl({hue}, 100%, 22%);
                     --dialog-fg-color: hsl({hue}, 100%, 98%);
-                    --popover-bg-color: hsl({hue}, 100%, 8%);
+                    --popover-bg-color: hsl({hue}, 100%, 22%);
                     --popover-fg-color: hsl({hue}, 100%, 98%);
                     --card-bg-color: hsl({hue}, 100%, 8%);
                     --card-fg-color: hsl({hue}, 100%, 98%);
-                    --headerbar-bg-color: hsl({hue}, 100%, 10%);
+                    --headerbar-bg-color: hsl({hue}, 100%, 19%);
                     --headerbar-fg-color: hsl({hue}, 100%, 98%);
-                    --sidebar-bg-color: hsl({hue}, 100%, 10%);
+                    --sidebar-bg-color: hsl({hue}, 100%, 19%);
                     --sidebar-fg-color: hsl({hue}, 100%, 98%);
                 }}
             }}
@@ -208,6 +220,17 @@ impl Window {
             gdk::RGBA::WHITE
         });
         web_view.set_background_color(&rgba);
+
+        imp.style_provider
+            .borrow()
+            .set_prefers_color_scheme(match style_manager.color_scheme() {
+                libadwaita::ColorScheme::Default => gtk::InterfaceColorScheme::Default,
+                libadwaita::ColorScheme::ForceDark => gtk::InterfaceColorScheme::Dark,
+                libadwaita::ColorScheme::ForceLight => gtk::InterfaceColorScheme::Light,
+                libadwaita::ColorScheme::PreferDark => gtk::InterfaceColorScheme::Dark,
+                libadwaita::ColorScheme::PreferLight => gtk::InterfaceColorScheme::Light,
+                _ => gtk::InterfaceColorScheme::Unsupported,
+            });
 
         imp.style_provider
             .borrow()
